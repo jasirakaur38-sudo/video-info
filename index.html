@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,22 +5,36 @@
 </head>
 <body>
     <h1>Video Info</h1>
-    <form>
-        <div>
-            <label for="">
-                Select a Video
-            </label>
-            <input type="file" accept="video/*">
-        </div>
-        <button type="submit">Get Info!</button>
-    </form>
+    <button id="selectFile">Select a video file</button>
+    <h2 id="results"></h2>
 </body>
 </html>
 <script>
-    document.querySelector('form').addEventListener('submit', 
-        (event) =>{
-            event.preventDefault();
-            debugger;
+    const electron = require('electron');
+    const {ipcRenderer} = electron;
+    const remote = require('@electron/remote');
+    const {dialog} = remote;
+    document.getElementById("selectFile").addEventListener("click", async ()=>{
+        const result = await dialog.showOpenDialog(
+            {
+                properties: ['openFile'],
+                filter: [
+                    {
+                        name:"Videos",
+                        extensions:["mkv", "avi", "mp4", "mov", "wmv"]
+                    }
+                ]
+            }
+        );
+        if(!result.canceled && result.filePaths.length >0){
+            const filePath = result.filePaths[0];
+            ipcRenderer.send('video:submit', filePath);
+            console.log("Selected File: ", filePath);
         }
-    );
+    });
+        ipcRenderer.on('video:durationAnalyzed', (event, duration)=>{
+        document.getElementById('results').textContent=`Video Duration: ${duration}`;
+    });
+
 </script>
+
