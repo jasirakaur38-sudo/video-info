@@ -30,7 +30,7 @@ ipcMain.on('video:submit', (event, path)=>{
         }
 
         const duration = metadata.format.duration;
-        console.log("Video duration is: ", duration);
+        console.log(`Jaskiran Kaur's Video was ${duration} seconds`);
         event.reply('video:durationAnalyzed', duration);
     });
 });
