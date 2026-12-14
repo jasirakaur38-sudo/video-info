@@ -1,18 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <title>Document</title>
-    </head>
-    <body>
-
-    <h1> Video info </h1>
-    <div>
-        <label for="">
-            Select a video
-        </label>
-        <input type="file" accept="video/*">
-    </div>
-
-    <button type="submit">Get Info!</button>
-    </body>
+<head>
+    <title>Document</title>
+</head>
+<body>
+    <h1>Video Info</h1>
+    <form>
+        <div>
+            <label for="">
+                Select a Video
+            </label>
+            <input type="file" accept="video/*">
+        </div>
+        <button type="submit">Get Info!</button>
+    </form>
+</body>
 </html>
+<script>
+    document.querySelector('form').addEventListener('submit', 
+        (event) =>{
+            event.preventDefault();
+            debugger;
+        }
+    );
+</script>
